@@ -1,0 +1,13 @@
+host alice
+host bob
+host chuck
+assume alice trusts bob
+assume bob trusts chuck
+assume chuck trusts alice
+assume chuck trusts alice
+
+fun main() {
+    let $aliceLocal@Local(host = alice) = input int from alice;
+    let $aliceCommit@Commitment(receivers = {bob}, sender = alice) = $aliceLocal;
+    let $chuckDeclassified@Local(host = chuck) = $aliceCommit;
+}

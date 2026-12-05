@@ -1,0 +1,251 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/rerun-clean/results/eval-run/progress.jsonl": "3c42e10038fc177700c3f4a10cd92245d6fa43f98663678ddd1313f650f7be15",
+  "results/rerun-clean/results/eval-run/cohort.json": "6904aa98ed843ab61470d0a784bb625d9c4f5c1b0f4c3cb9d053b439479d3b9e",
+  "results/rerun-clean/results/eval-run/analysis.json": "ad60f9cb0146c32c977c2eb1c179b483c164e9a9835cbba332f5efad7107b2f0",
+  "results/rerun-clean/results/eval-run/receipts/ (concatenated sha256)": "5539348710f85d35c564b5b4e9a9fadf559479554fc7ee3ffc812fa7baa2693a",
+  "PROTOCOL.md": "ca04984225a4c33d6120251b6ace037eaf5fd60b2a3eb6f4d9741081b6c8da3e"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "record count 172",
+   "ok": true,
+   "detail": "172 records"
+  },
+  {
+   "name": "n is 0..N-1 in file order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "one receipt and one mutant per record, no extras",
+   "ok": true,
+   "detail": "172 receipts, 172 mutants"
+  },
+  {
+   "name": "evaluation pool 57 programs, 123 delegation lines",
+   "ok": true,
+   "detail": "57 programs, 123 lines"
+  },
+  {
+   "name": "cohort.json equals independent cohort rule",
+   "ok": true,
+   "detail": "independent: 32 programs, 70 deletions"
+  },
+  {
+   "name": "record programs equal cohort, in order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mutant lines equal rule applied to repo file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "line_index points at an assume line; kinds valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt hash and command bound to mutant file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recorded outcome equals outcome from receipt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "each program: 1 original, deletes equal duplicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis.delete_rejected equals recomputed",
+   "ok": true,
+   "detail": "recomputed 63, reported 63"
+  },
+  {
+   "name": "analysis.delete_mutants equals recomputed",
+   "ok": true,
+   "detail": "recomputed 70, reported 70"
+  },
+  {
+   "name": "analysis.originals_accepted equals recomputed",
+   "ok": true,
+   "detail": "recomputed 32, reported 32"
+  },
+  {
+   "name": "analysis.duplicate_controls equals recomputed",
+   "ok": true,
+   "detail": "recomputed 70, reported 70"
+  },
+  {
+   "name": "analysis.duplicate_controls_accepted equals recomputed",
+   "ok": true,
+   "detail": "recomputed 70, reported 70"
+  },
+  {
+   "name": "analysis.discordant_pairs equals recomputed",
+   "ok": true,
+   "detail": "recomputed 63, reported 63"
+  },
+  {
+   "name": "analysis.rejected_with_ifc_category equals recomputed",
+   "ok": true,
+   "detail": "recomputed 47, reported 47"
+  },
+  {
+   "name": "analysis.rejected_with_authority_category equals recomputed",
+   "ok": true,
+   "detail": "recomputed 52, reported 52"
+  },
+  {
+   "name": "analysis.timeouts_or_crashes equals recomputed",
+   "ok": true,
+   "detail": "recomputed 0, reported 0"
+  },
+  {
+   "name": "analysis.rejection_rate equals recomputed",
+   "ok": true,
+   "detail": "recomputed 0.9, reported 0.9"
+  },
+  {
+   "name": "analysis.authority_share_of_rejections equals recomputed",
+   "ok": true,
+   "detail": "recomputed 0.8254, reported 0.8254"
+  },
+  {
+   "name": "analysis.wilson95 equals recomputed",
+   "ok": true,
+   "detail": "recomputed [0.8077, 0.9507], reported [0.8077, 0.9507]"
+  },
+  {
+   "name": "analysis.programs equals cohort size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis.outcome_counts equals receipt counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cluster bootstrap within 0.02 of reported (independent RNG; Monte Carlo tolerance)",
+   "ok": true,
+   "detail": "independent [0.8219, 0.9697], reported [0.8219, 0.9697]"
+  },
+  {
+   "name": "verdict class equals reported",
+   "ok": true,
+   "detail": "recomputed method failure"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two records",
+   "rejected": true,
+   "failed_checks": [
+    "n is 0..N-1 in file order"
+   ]
+  },
+  {
+   "name": "score change in progress.jsonl",
+   "rejected": true,
+   "failed_checks": [
+    "recorded outcome equals outcome from receipt"
+   ]
+  },
+  {
+   "name": "score change in a receipt",
+   "rejected": true,
+   "failed_checks": [
+    "recorded outcome equals outcome from receipt",
+    "analysis.delete_rejected equals recomputed",
+    "analysis.discordant_pairs equals recomputed",
+    "analysis.rejected_with_authority_category equals recomputed"
+   ]
+  },
+  {
+   "name": "membership change: drop last compile",
+   "rejected": true,
+   "failed_checks": [
+    "record count 172",
+    "each program: 1 original, deletes equal duplicates",
+    "analysis.duplicate_controls equals recomputed",
+    "analysis.duplicate_controls_accepted equals recomputed"
+   ]
+  },
+  {
+   "name": "membership change: dev program in cohort",
+   "rejected": true,
+   "failed_checks": [
+    "cohort.json equals independent cohort rule",
+    "record programs equal cohort, in order"
+   ]
+  },
+  {
+   "name": "label flip delete/duplicate",
+   "rejected": true,
+   "failed_checks": [
+    "one receipt and one mutant per record, no extras",
+    "receipt hash and command bound to mutant file",
+    "analysis.delete_rejected equals recomputed",
+    "analysis.delete_mutants equals recomputed"
+   ]
+  },
+  {
+   "name": "category flip in receipt stderr",
+   "rejected": true,
+   "failed_checks": [
+    "recorded outcome equals outcome from receipt",
+    "analysis.rejected_with_authority_category equals recomputed",
+    "analysis.authority_share_of_rejections equals recomputed",
+    "analysis.outcome_counts equals receipt counts"
+   ]
+  },
+  {
+   "name": "mutant file bytes changed (hash)",
+   "rejected": true,
+   "failed_checks": [
+    "mutant lines equal rule applied to repo file",
+    "receipt hash and command bound to mutant file"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.9,
+  "delete_rejected": 63,
+  "delete_mutants": 70,
+  "originals_accepted": 32,
+  "originals": 32,
+  "duplicate_controls_accepted": 70,
+  "duplicate_controls": 70,
+  "discordant_pairs": 63,
+  "wilson95": [
+   0.8077,
+   0.9507
+  ],
+  "cluster_bootstrap95_independent_rng": [
+   0.8219,
+   0.9697
+  ],
+  "design_effect_independent": 1.039,
+  "rejected_with_ifc_category": 47,
+  "rejected_with_authority_category": 52,
+  "authority_share_of_rejections": 0.8254,
+  "timeouts_or_crashes": 0,
+  "outcome_counts": {
+   "accept": 109,
+   "reject:Insecure Control Flow": 1,
+   "reject:Insecure Data Flow": 46,
+   "reject:Invalid Protocol Annotation": 11,
+   "reject:No Applicable Protocol": 5
+  },
+  "verdict": "method failure"
+ }
+}

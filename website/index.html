@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Striking one delegation: a deletion test of Viaduct's trust declarations</title>
+  <meta name="description" content="An independent study of label inference with asymmetric delegation in the Viaduct compiler: what the paper showed, what we reproduced, and what happens when one assume line is deleted.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">An independent study of arXiv 2504.20432v2</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="sheet" hidden>
+      <h2>The saved results could not be loaded</h2>
+      <p>The page reads one file, data.json, built from the validated eval run. It did not arrive or was not valid JSON. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="deed" aria-labelledby="title">
+        <div class="margin">
+          <h1 id="title">Does each trust declaration in Viaduct's own programs carry weight?</h1>
+          <p class="lede">Viaduct programs say who trusts whom with lines like <code>assume alice trusts bob</code>. The compiler checks information flow against those declarations. We deleted one such line at a time and recompiled.</p>
+          <dl class="pair-list facts">
+            <dt>The paper showed</dt>
+            <dd>An algebra for labels with asymmetric delegation and a label inference procedure, built into Viaduct; inference finishes within 300 ms on the Viaduct benchmarks (not checked here).</dd>
+            <dt>Our finding</dt>
+            <dd>Deleting one <code>assume</code> line made the compiler reject the program in <strong class="fig">63 of 70</strong> deletions (0.900), across 32 programs.</dd>
+            <dt>Control</dt>
+            <dd>Repeating the same line instead: <span class="fig">70 of 70</span> accepted. Unedited originals: <span class="fig">32 of 32</span> accepted.</dd>
+            <dt>Sealed verdict</dt>
+            <dd>Method failure: only 52 of 63 rejections (0.8254) carried an error category our protocol listed in advance; it required 90%.</dd>
+          </dl>
+          <p><a class="action" href="#bench">Strike a line yourself</a></p>
+        </div>
+        <figure class="sheet listing-sheet" aria-labelledby="saved-caption">
+          <figcaption id="saved-caption">Saved example: <span id="saved-name" class="mono"></span>, eval run</figcaption>
+          <div id="saved-listing" class="listing scroll-region" role="region" aria-label="Saved example listing" tabindex="0"></div>
+          <p id="saved-verdict" class="verdict"></p>
+        </figure>
+      </section>
+
+      <section class="facing" aria-label="The paper and our study">
+        <article class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: delegation-aware label inference</h2>
+          <h3>What it set out to do</h3>
+          <p>Ren, Acay and Myers give an algebraic meaning to information flow labels when principals can delegate trust to each other in one direction only (asymmetric delegation). On that algebra they build a static check for nonmalleable information flow and an inference procedure that fills in missing labels, with bounded label polymorphism.</p>
+          <h3>Method in plain terms</h3>
+          <p>A program declares hosts and trust (<code>assume alice trusts bob</code>). The compiler turns every label into constraints over the delegation lattice, solves them, and rejects the program if some value would flow to a place without enough confidentiality or integrity. It then picks a cryptographic or replicated protocol for each part of the program. The authors implement this in Viaduct and report that inference finishes within 300 ms on all Viaduct benchmarks on a MacBook Air with an M2 chip.</p>
+          <h3>Reproduction: the authors' own tests at commit 34b7a4d</h3>
+          <p id="c9-text"></p>
+          <p>How close: the released counts match exactly. The 300 ms bound was not checked, because no harness here times inference on its own; the slowest whole test case includes parsing and warm-up.</p>
+        </article>
+        <article class="half" aria-labelledby="ours-h">
+          <h2 id="ours-h">Our extension: deleting one delegation, 32 programs at commit 34b7a4d</h2>
+          <h3>Design</h3>
+          <p>For each passing program in the sealed cohort we wrote two edits per <code>assume</code> line: one deletes it, the control repeats it (which leaves the trust lattice unchanged). Every edit was compiled once with the default cost model and its stderr kept as a receipt.</p>
+          <h3>Result in this cohort</h3>
+          <p id="c1-text"></p>
+          <p id="c2-text"></p>
+          <p id="c3-text"></p>
+          <h3>Why the sealed verdict is method failure</h3>
+          <p id="c4-text"></p>
+          <p>Counting that category now would be a change made after seeing the data, so the verdict stands. A compile failure shows a delegation is needed for the program to typecheck and get a protocol, not that it is needed for the security goal its author had in mind.</p>
+          <h3>Validation and rerun of the extension</h3>
+          <p id="c6-text"></p>
+          <p id="c7-text"></p>
+        </article>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h" tabindex="-1">
+        <h2 id="bench-h">Clause bench: one program from the eval cohort</h2>
+        <p class="note">Pick a program, strike one of its <code>assume</code> lines, and read the compiler's notice beside the control. Every result below is a saved compile from the eval run; nothing is compiled in the browser.</p>
+        <div class="bench-grid">
+          <div class="controls sheet">
+            <label for="program">Program</label>
+            <select id="program"></select>
+            <fieldset id="strikes">
+              <legend>Line to strike</legend>
+              <div id="strike-options"></div>
+            </fieldset>
+            <label for="compare">Compare with another line</label>
+            <select id="compare"></select>
+            <div class="playrow">
+              <button id="play" type="button">Step through lines</button>
+              <button id="pause" type="button">Pause</button>
+              <span id="playstate" class="mono" aria-live="polite">paused</span>
+            </div>
+            <button id="export" class="primary" type="button">Export this strike record</button>
+            <p class="note">The export carries the data sha256 and claim ids. <code>python3 website/tools/check_export.py &lt;file&gt;</code> accepts it only if it matches the shipped data and the compile log.</p>
+          </div>
+          <div class="evidence">
+            <div class="sheet">
+              <h3 id="ev-title" class="mono"></h3>
+              <div id="ev-listing" class="listing scroll-region" role="region" aria-label="Program listing with the struck line" tabindex="0"></div>
+            </div>
+            <div class="sheet" id="ev-panel">
+              <h3>Compiler on the struck program</h3>
+              <p id="ev-result" class="verdict"></p>
+              <pre id="ev-notice" class="notice" tabindex="0" aria-label="Compiler notice"></pre>
+              <p class="note">Line numbers in the notice refer to the edited file, one shorter than the original.</p>
+              <h3>Control: same line repeated</h3>
+              <p id="ev-control"></p>
+              <h3>Compared line</h3>
+              <p id="ev-compare"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart" aria-labelledby="chart-h">
+        <h2 id="chart-h">Every deletion in the eval cohort, by program</h2>
+        <p class="note">One mark per deleted line. A struck mark means the compiler rejected the program; an open mark means it still compiled. Programs are in cohort order.</p>
+        <p class="legend"><span class="mark rej" aria-hidden="true"></span> rejected <span class="mark acc" aria-hidden="true"></span> accepted</p>
+        <div class="scroll-region" role="region" aria-label="Deletion outcomes by program" tabindex="0">
+          <table id="strip">
+            <caption class="sr">Outcome of each one-line deletion, per program</caption>
+            <thead><tr><th scope="col">Program</th><th scope="col">Deletions</th><th scope="col">Rejection categories</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="c5-text" class="note"></p>
+      </section>
+
+      <section class="disclosures" aria-label="Details">
+        <details>
+          <summary>What the application does</summary>
+          <p>It loads the saved eval run, lets you choose one program and one deleted line, shows the original listing with that line struck, the compiler's saved notice, the duplicate control and one other line for comparison, and exports that record with provenance. It does not run the compiler.</p>
+        </details>
+        <details>
+          <summary>Methods</summary>
+          <p>The cohort rule, the sample size, the primary endpoint (share of deletions rejected, with a cluster bootstrap over programs) and the mechanism check were sealed in PROTOCOL.md before the eval run. The polymorphism programs were the development slice and are not in this cohort.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li>One commit, one cost model and one machine.</li>
+            <li>Only single-line deletions; removing two delegations together, or weakening one, was not tested.</li>
+            <li>The control rules out edits in general as the cause, but it does not separate the label checker from protocol selection.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Not run</summary>
+          <p id="c8-text"></p>
+          <p>Also not run: an amended analysis counting Invalid Protocol Annotation as authority-dependent, and a fresh reproduction on a second machine.</p>
+        </details>
+        <details>
+          <summary>Evidence and checker</summary>
+          <p>Every number on this page comes from claims.json, which points into results/eval-run/analysis.json, the validator's record and the rerun records. The page data is built by build/project_data.py only after both validations pass and their input hashes match; build/check_projection.py compares every field back. Package version and data hash: <span id="prov" class="mono"></span>.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Silei Ren, Coşku Acay, Andrew C. Myers, "An Algebraic Approach to Asymmetric Delegation and Polymorphic Label Inference (Technical Report)", <a href="https://arxiv.org/abs/2504.20432">arXiv 2504.20432v2</a>.</li>
+            <li>Viaduct compiler, <a href="https://github.com/apl-cornell/viaduct">github.com/apl-cornell/viaduct</a>, commit 34b7a4d, MIT License. The program listings shown here are from that repository and keep its license.</li>
+            <li>Design review checklist: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "An Algebraic Approach to Asymmetric Delegation and Polymorphic Label Inference"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

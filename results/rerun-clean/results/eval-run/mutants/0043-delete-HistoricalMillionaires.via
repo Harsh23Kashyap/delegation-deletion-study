@@ -1,0 +1,19 @@
+fun main() {
+    val length: int = 3;
+
+    var a_min: int = 0;
+    var b_min: int = 0;
+    for (var i: int = 0; i < length; i += 1) {
+        a_min = min(a_min, input int from alice);
+        b_min = min(b_min, input int from bob);
+    }
+
+    val a_wins: bool = declassify (a_min > b_min) to {alice ⊓ bob};
+    output a_wins to alice;
+    output a_wins to bob;
+}
+
+host alice
+host bob
+
+assume for <- bob trusts alice

@@ -1,0 +1,41 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from uv.lock, JDK 17 Corretto, CLI build already in cache, no rebuild); PYTHONDONTWRITEBYTECODE=1, python -B, PYTHONNOUSERSITE=1; new run directory results/rerun-clean/results/eval-run; seal re-checked on copies of the 8 sealed files",
+ "commands": [
+  "cd toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 STUDY_PKG_OVERRIDE=<pkg>/results/rerun-clean ../projects/study-110/environment/.venv/bin/python -B ../projects/study-110/scripts/run_mutants.py --slice eval",
+  "environment/.venv/bin/python -B scripts/analyze.py results/rerun-clean/results/eval-run",
+  "python3 -B validate/compare_rerun.py results/eval-run results/rerun-clean/results/eval-run results/rerun.json"
+ ],
+ "compared": [
+  "progress.jsonl[].{n,program,kind,line_index,outcome,returncode}",
+  "receipts[].{returncode,timed_out,stderr,stdout} with run path masked",
+  "mutants/* bytes",
+  "cohort.json",
+  "analysis.json (all fields)"
+ ],
+ "excluded_fields": [
+  "progress.jsonl[].seconds",
+  "progress.jsonl[].at",
+  "receipts[].seconds",
+  "receipts[].cmd and cwd and input_sha256 keys (absolute paths)"
+ ],
+ "tolerances": {
+  "per-mutant outcomes": "exact",
+  "cluster_bootstrap95": "exact to 4 decimal places",
+  "all other analysis fields": "exact"
+ },
+ "compiles": {
+  "first": 172,
+  "rerun": 172
+ },
+ "matched": false,
+ "differences": [
+  "receipt 0076-original-TwoRoundBiddingErased.via.json.gz differs",
+  "receipt 0078-duplicate-TwoRoundBiddingErased.via.json.gz differs",
+  "receipt 0080-duplicate-TwoRoundBiddingErased.via.json.gz differs",
+  "receipt 0103-original-TwoRoundBidding.via.json.gz differs",
+  "receipt 0105-duplicate-TwoRoundBidding.via.json.gz differs",
+  "receipt 0107-duplicate-TwoRoundBidding.via.json.gz differs",
+  "receipt 0133-original-Equivocation.via.json.gz differs"
+ ]
+}

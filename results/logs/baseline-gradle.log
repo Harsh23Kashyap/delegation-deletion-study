@@ -1,0 +1,118 @@
+Downloading https://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration on demand is an incubating feature.
+> Task :compiler:checkKotlinGradlePluginConfigurationErrors
+> Task :interpreter:checkKotlinGradlePluginConfigurationErrors
+> Task :cli:checkKotlinGradlePluginConfigurationErrors
+> Task :shared:checkKotlinGradlePluginConfigurationErrors
+> Task :runtime:checkKotlinGradlePluginConfigurationErrors
+> Task :test-utilities:checkKotlinGradlePluginConfigurationErrors
+> Task :interpreter:processResources NO-SOURCE
+> Task :test-utilities:processResources NO-SOURCE
+> Task :runtime:processResources NO-SOURCE
+> Task :shared:generatePropertiesFile
+> Task :cli:processResources
+
+> Task :compiler:compileCup
+Warning : Terminal "DOWNGRADE" was declared but never used
+Warning : *** Production "principal_expr ::= OPEN_PAREN principal_expr CLOSE_PAREN " never reduced
+Warning : *** Production "principal_expr ::= principal_expr MEET principal_expr " never reduced
+Warning : *** Production "principal_expr ::= principal_expr JOIN principal_expr " never reduced
+Warning : *** Production "principal_expr ::= principal_expr AND principal_expr " never reduced
+Warning : *** Production "principal_expr ::= principal_expr OR principal_expr " never reduced
+Warning : *** Production "principal_expr ::= BOTTOM " never reduced
+Warning : *** Production "principal_expr ::= TOP " never reduced
+Warning : *** Production "principal_expr ::= CAP_IDENT " never reduced
+Warning : *** Production "principal_expr ::= IDENT " never reduced
+Warning : *** Production "expr_list ::= " never reduced
+Warning : *** Production "expr_list ::= nonempty_expr_list " never reduced
+Warning : *** Production "parameter_direction ::= " never reduced
+Warning : *** Production "parameter_direction ::= OUT " never reduced
+------- CUP v0.11b 20160615 (GIT 4ac7450) Parser Generation Summary -------
+  0 errors and 14 warnings
+  77 terminals, 56 non-terminals, and 175 productions declared, 
+  producing 334 unique parse states.
+  1 terminal declared but not used.
+  0 non-terminal declared but not used.
+  0 productions never reduced.
+  0 conflicts detected (0 expected).
+  Code written to "Parser.java", and "sym.java".
+---------------------------------------------------- (CUP v0.11b 20160615 (GIT 4ac7450))
+Warning : Terminal "FROM" was declared but never used
+Warning : Terminal "SEMICOLON" was declared but never used
+Warning : Terminal "LARROW" was declared but never used
+Warning : Terminal "TO" was declared but never used
+Warning : *** Production "nonempty_expr_list ::= expr " never reduced
+Warning : *** Production "nonempty_expr_list ::= nonempty_expr_list COMMA expr " never reduced
+Warning : *** Production "expr_list ::= " never reduced
+Warning : *** Production "expr_list ::= nonempty_expr_list " never reduced
+------- CUP v0.11b 20160615 (GIT 4ac7450) Parser Generation Summary -------
+  0 errors and 22 warnings
+  53 terminals, 51 non-terminals, and 124 productions declared, 
+  producing 244 unique parse states.
+  4 terminals declared but not used.
+  0 non-terminals declared but not used.
+  0 productions never reduced.
+  0 conflicts detected (0 expected).
+  Code written to "CircuitParser.java", and "sym.java".
+---------------------------------------------------- (CUP v0.11b 20160615 (GIT 4ac7450))
+
+> Task :compiler:generateJflex
+> Task :compiler:processResources NO-SOURCE
+> Task :compiler:processTestResources NO-SOURCE
+> Task :shared:processResources NO-SOURCE
+> Task :shared:compileKotlin
+> Task :shared:compileJava NO-SOURCE
+> Task :shared:classes UP-TO-DATE
+> Task :shared:jar
+> Task :runtime:compileKotlin
+> Task :runtime:compileJava NO-SOURCE
+> Task :runtime:classes UP-TO-DATE
+> Task :runtime:jar
+> Task :compiler:compileKotlin
+> Task :compiler:compileJava
+> Task :compiler:classes
+> Task :compiler:jar
+> Task :test-utilities:compileKotlin
+> Task :test-utilities:compileJava NO-SOURCE
+> Task :test-utilities:classes UP-TO-DATE
+> Task :test-utilities:jar
+> Task :interpreter:compileKotlin
+> Task :interpreter:compileJava
+> Task :interpreter:classes
+> Task :interpreter:jar
+> Task :compiler:compileTestKotlin
+> Task :compiler:compileTestJava NO-SOURCE
+> Task :compiler:testClasses UP-TO-DATE
+> Task :cli:compileKotlin
+> Task :cli:compileJava NO-SOURCE
+> Task :cli:classes
+> Task :cli:jar
+> Task :compiler:test
+> Task :cli:startScripts
+> Task :cli:installDist
+
+[Incubating] Problems report is available at: file://../../cache/viaduct-34b7a4d/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 18s
+28 actionable tasks: 28 executed
+exit 0

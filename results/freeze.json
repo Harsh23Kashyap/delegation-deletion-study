@@ -1,0 +1,14 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T01:11:05+0530",
+ "files": {
+  "PROTOCOL.md": "ca04984225a4c33d6120251b6ace037eaf5fd60b2a3eb6f4d9741081b6c8da3e",
+  "environment/pyproject.toml": "2fecfb26de1eb7a29d8924e37c9c795498b21183a1817bfc0c0b77c55b4a7731",
+  "environment/uv.lock": "34b59dbbeb9c6c0b4976339b12f3b3123d3d6a0bdc0147d6c91679b7aeef040d",
+  "environment/viaduct-cli-jars.sha256": "3524efe359729621031e9704eb3655e1e0cace2471b7fada71be776d758fb1c2",
+  "scripts/analyze.py": "5e3e500fb22c480a811042f51afe08c152d26d55d1162ecadbdb6a9a956045bd",
+  "scripts/run_mutants.py": "972d46f30c3b93f3f15b5ef1e5f4762e3e3ee9dcf2d1a3414d053a9cbf6b7d01",
+  "src/delegation_mutants.py": "862c82d43793bbd1f53d64b7b02e31c2cdd2dc38d64b4dab4534d80d675a116f",
+  "tests/test_pipeline.py": "d255ba369af3d5c1f152fb5e15816f21fb9bba3f3153c90a279465f25071880d"
+ }
+}

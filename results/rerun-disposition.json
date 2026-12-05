@@ -1,0 +1,11 @@
+{
+ "disposition": "non-match reported",
+ "affected_claims": [
+  "PROTOCOL.md Rerun tolerance: 'The compiler and the mutant generator are deterministic'"
+ ],
+ "scope": "Under the protocol's stated rerun rule (every per-mutant outcome exact, bootstrap interval to 4 decimal places) the rerun matches: 172 of 172 progress records equal on n, program, kind, line_index, outcome and returncode; 172 of 172 mutant files byte-identical; cohort.json equal; every analysis.json field equal (rate 0.9, 63 of 70, cluster bootstrap 0.8219 to 0.9697, verdict method failure). results/rerun.json used a stricter comparison that also covered compiler stdout, and 7 of 172 receipts differ there.",
+ "differences_explained": "All 7 are accepted compiles (3 originals, 4 duplicate controls) of TwoRoundBiddingErased.via, TwoRoundBidding.via and Equivocation.via. stderr, returncode and timed_out are identical; stdout differs in the host chosen for Local protocol placements (for example host = bob vs host = alice), so the protocol selection output is not deterministic across runs for these programs. Accept or reject outcomes did not change.",
+ "primary_endpoint_affected": false,
+ "not_retried": true,
+ "findings_md_note": "FINDINGS.md does not exist yet; the stage that writes it must state that the clean rerun did not match on compiled output for 7 of 172 accepted compiles while all outcomes matched."
+}

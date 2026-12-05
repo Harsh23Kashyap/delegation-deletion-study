@@ -1,0 +1,18 @@
+{"pairs": [
+ {"name": "light text on page", "fg": "#1f1a14", "bg": "#f6f1e7", "kind": "text"},
+ {"name": "light text on sheet", "fg": "#1f1a14", "bg": "#fbf8f1", "kind": "text"},
+ {"name": "light muted on page", "fg": "#5b5246", "bg": "#f6f1e7", "kind": "text"},
+ {"name": "light muted on sheet", "fg": "#5b5246", "bg": "#fbf8f1", "kind": "text"},
+ {"name": "light accent on page", "fg": "#cc006c", "bg": "#f6f1e7", "kind": "text"},
+ {"name": "light accent on sheet", "fg": "#cc006c", "bg": "#fbf8f1", "kind": "text"},
+ {"name": "light button text on accent", "fg": "#ffffff", "bg": "#cc006c", "kind": "text"},
+ {"name": "light control border", "fg": "#7d7262", "bg": "#fbf8f1", "kind": "ui"},
+ {"name": "dark text on page", "fg": "#ece5d8", "bg": "#16130f", "kind": "text"},
+ {"name": "dark text on sheet", "fg": "#ece5d8", "bg": "#201c17", "kind": "text"},
+ {"name": "dark muted on page", "fg": "#b3a998", "bg": "#16130f", "kind": "text"},
+ {"name": "dark muted on sheet", "fg": "#b3a998", "bg": "#201c17", "kind": "text"},
+ {"name": "dark accent on page", "fg": "#ff6fae", "bg": "#16130f", "kind": "text"},
+ {"name": "dark accent on sheet", "fg": "#ff6fae", "bg": "#201c17", "kind": "text"},
+ {"name": "dark button text on accent", "fg": "#16130f", "bg": "#ff6fae", "kind": "text"},
+ {"name": "dark control border", "fg": "#8f8574", "bg": "#201c17", "kind": "ui"}
+]}

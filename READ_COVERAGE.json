@@ -1,0 +1,56 @@
+{
+  "paper": {
+    "title": "An Algebraic Approach to Asymmetric Delegation and Polymorphic Label Inference (Technical Report)",
+    "version": "arXiv 2504.20432v2",
+    "url": "https://arxiv.org/abs/2504.20432",
+    "pdf_sha256": "0c045825aaedaf538cf7cc957a4902a8f5a84f267fd61a77f6fe48f058753d5b"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2.1 Semi-Honest Attackers in Cryptography (opening, with Figures 1 and 2)",
+    "6 Label Inference",
+    "6.1 Bounded Label Polymorphism",
+    "6.2 Constraint Solver",
+    "6.3 Implementation",
+    "7 Related Work",
+    "8 Conclusion and Future Directions",
+    "D Details for Section 6 (Label Inference)"
+  ],
+  "pages_total": 26,
+  "pages_read": 9,
+  "pages_skimmed": 17,
+  "pages_read_list": [1, 2, 3, 13, 14, 15, 16, 17, 26],
+  "figures_total": 7,
+  "figures_inspected": [
+    {"figure": "Fig. 1", "how": "pdftotext layout; code listing survives extraction"},
+    {"figure": "Fig. 2", "how": "pdftotext layout; code listing survives extraction"},
+    {"figure": "Fig. 4", "how": "pdftotext layout; code listing survives extraction"},
+    {"figure": "Fig. 5", "how": "pdftotext layout; grammar survives extraction"},
+    {"figure": "Fig. 6", "how": "pdftotext layout; grammar survives extraction"},
+    {"figure": "Fig. 7", "how": "pdftotext layout; translation rules survive extraction"}
+  ],
+  "code": {
+    "repo": "https://github.com/apl-cornell/viaduct",
+    "commit": "34b7a4df04ca7230abf62ad9f3abd17092a74d5c",
+    "license": "MIT",
+    "files_read": [
+      {"path": "LICENSE", "lines": 21},
+      {"path": "README.md", "lines": 23},
+      {"path": "compiler/src/main/kotlin/io/github/aplcornell/viaduct/security/solver/ConstraintSystem.kt", "lines": 34}
+    ]
+  },
+  "excluded": [
+    {"path": "paper pages 4 to 12 (Sections 2.2 to 5)", "reason": "semantic framework and NMIF algorithm; skimmed, not the reproduced result"},
+    {"path": "paper pages 18 to 25 (references, Appendices A to C)", "reason": "skimmed; proofs for Sections 3 to 5"},
+    {"path": "Fig. 3", "reason": "lattice diagram on skimmed page 8; not part of the reproduced result"},
+    {"path": "compiler/src/main/kotlin/io/github/aplcornell/viaduct/analysis/InformationFlowAnalysis.kt (675 lines), passes/Specialization.kt (301 lines)", "reason": "on the reproduced path but not yet read; read at the design stage"}
+  ],
+  "open_questions": [
+    "Which of the 24 programs in benchmarks/benchmarks are the 'Viaduct benchmarks' the paper times? The paper does not list them.",
+    "Does the Gradle build of the compiler complete offline after one dependency download, and without the ABY native library at type-check time?",
+    "Does the compiler CLI expose label inference alone, or only full compilation including protocol selection?",
+    "Does the master commit match the code used for the paper? The paper gives no commit or tag."
+  ]
+}

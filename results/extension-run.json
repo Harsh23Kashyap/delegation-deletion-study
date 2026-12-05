@@ -1,0 +1,28 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ../projects/study-110/environment/.venv/bin/python ../projects/study-110/scripts/run_mutants.py --slice eval",
+ "started": "2026-12-01T19:42:00Z",
+ "finished": "2026-12-01T19:53:18Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/eval-run/cohort.json",
+  "results/eval-run/progress.jsonl",
+  "results/eval-run/analysis.json",
+  "results/eval-run/receipts",
+  "results/eval-run/mutants",
+  "results/logs/eval-run.log"
+ ],
+ "receipts": 172,
+ "analysis_command": "environment/.venv/bin/python scripts/analyze.py results/eval-run",
+ "primary": {
+  "delete_rejected": 63,
+  "delete_mutants": 70,
+  "rejection_rate": 0.9,
+  "cluster_bootstrap95": [
+   0.8219,
+   0.9697
+  ],
+  "target_lower_bound": 0.5
+ },
+ "verdict": "method failure: under 90% of rejections carry an authority-dependent category (52 of 63, 0.8254)"
+}

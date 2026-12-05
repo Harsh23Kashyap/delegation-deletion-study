@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-110-bench"],
+  "colorSchemes": ["light", "dark"],
+  "steps": [
+    {"name": "choose a program", "actions": [{"select": ["#program", "0"]}], "expect": [{"text": ["#ev-title", "ThirdParty.via, line 17 struck"]}, {"text": ["#ev-result", "rejected: No Applicable Protocol"]}]},
+    {"name": "strike the second line", "actions": [{"click": "label[for=strike-1]"}], "expect": [{"text": ["#ev-title", "line 18 struck"]}]},
+    {"name": "compare with the first line", "actions": [{"select": ["#compare", "0"]}], "expect": [{"text": ["#ev-compare", "Line 17"]}]},
+    {"name": "open an accepted deletion", "actions": [{"select": ["#program", "21"]}], "expect": [{"text": ["#ev-result", "accepted"]}, {"text": ["#ev-control", "accepted"]}]},
+    {"name": "open limits", "actions": [{"click": "details:nth-of-type(3) summary"}], "expect": [{"visible": "details:nth-of-type(3) li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"select": ["#program", "1"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

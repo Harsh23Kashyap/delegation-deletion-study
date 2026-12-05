@@ -1,0 +1,33 @@
+{
+ "discordant_pairs": 63,
+ "programs": 32,
+ "originals_accepted": 32,
+ "duplicate_controls": 70,
+ "duplicate_controls_accepted": 70,
+ "delete_mutants": 70,
+ "delete_rejected": 63,
+ "rejection_rate": 0.9,
+ "wilson95": [
+  0.8077,
+  0.9507
+ ],
+ "cluster_bootstrap95": [
+  0.8219,
+  0.9697
+ ],
+ "design_effect": 1.085,
+ "rejected_with_ifc_category": 47,
+ "ifc_rejection_rate": 0.6714,
+ "rejected_with_authority_category": 52,
+ "authority_share_of_rejections": 0.8254,
+ "ifc_share_of_rejections": 0.746,
+ "outcome_counts": {
+  "accept": 109,
+  "reject-ifc:Insecure Control Flow": 1,
+  "reject-ifc:Insecure Data Flow": 46,
+  "reject-other:Invalid Protocol Annotation": 11,
+  "reject-other:No Applicable Protocol": 5
+ },
+ "timeouts_or_crashes": 0,
+ "verdict": "method failure: under 90% of rejections carry an authority-dependent category"
+}

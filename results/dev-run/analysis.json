@@ -1,0 +1,28 @@
+{
+ "programs": 13,
+ "originals_accepted": 13,
+ "duplicate_controls": 30,
+ "duplicate_controls_accepted": 30,
+ "delete_mutants": 30,
+ "delete_rejected": 26,
+ "rejection_rate": 0.8667,
+ "wilson95": [
+  0.7032,
+  0.9469
+ ],
+ "cluster_bootstrap95": [
+  0.6923,
+  1.0
+ ],
+ "design_effect": 1.631,
+ "rejected_with_ifc_category": 12,
+ "ifc_share_of_rejections": 0.4615,
+ "outcome_counts": {
+  "accept": 47,
+  "reject-ifc:Insecure Data Flow": 12,
+  "reject-other:No Applicable Protocol": 12,
+  "reject-other:Protocol Selection": 2
+ },
+ "timeouts_or_crashes": 0,
+ "verdict": "inconclusive"
+}

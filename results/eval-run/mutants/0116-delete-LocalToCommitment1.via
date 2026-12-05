@@ -1,0 +1,8 @@
+host alice
+host bob
+assume alice trusts bob
+
+fun main() {
+    let $aliceLocal@Local(host = alice) = input int from alice;
+    let $aliceCommit@Commitment(receivers = {bob}, sender = alice) = $aliceLocal;
+}

@@ -1,0 +1,15 @@
+[
+ "compiler/tests/should-pass/polymorphism/ComplexDelegation.via",
+ "compiler/tests/should-pass/polymorphism/ExponentialSpecialization.via",
+ "compiler/tests/should-pass/polymorphism/GCDAlgorithm.via",
+ "compiler/tests/should-pass/polymorphism/Monomorphism.via",
+ "compiler/tests/should-pass/polymorphism/Polymorphism0.via",
+ "compiler/tests/should-pass/polymorphism/Polymorphism1.via",
+ "compiler/tests/should-pass/polymorphism/Polymorphism2.via",
+ "compiler/tests/should-pass/polymorphism/Polymorphism3.via",
+ "compiler/tests/should-pass/polymorphism/Polymorphism4.via",
+ "compiler/tests/should-pass/polymorphism/Polymorphism5.via",
+ "compiler/tests/should-pass/polymorphism/Specialization1.via",
+ "compiler/tests/should-pass/polymorphism/Specialization2.via",
+ "compiler/tests/should-pass/polymorphism/Specialization3.via"
+]
