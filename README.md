@@ -1,5 +1,7 @@
 # Deleting one delegation from Viaduct's published programs
 
+[Study website](https://harsh23kashyap.github.io/delegation-deletion-study/)
+
 This project checks whether the `assume ... trusts ...` delegation declarations in the example programs shipped with Viaduct (commit 34b7a4d, MIT) are needed for those programs to compile. Viaduct is the implementation of arXiv 2504.20432v2, "An Algebraic Approach to Asymmetric Delegation and Polymorphic Label Inference" by Ren, Acay and Myers.
 
 ## Question
