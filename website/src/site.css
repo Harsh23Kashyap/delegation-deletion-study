@@ -74,6 +74,12 @@ figcaption { font-size: 0.95rem; color: var(--muted); margin-bottom: 12px; }
 .controls { display: flex; flex-direction: column; gap: 12px; align-self: start; }
 .controls label, legend { font-family: var(--head); font-weight: 500; }
 select, button { width: 100%; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 4px; background: var(--sheet); color: var(--ink); }
+.controls select {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 select:disabled { opacity: 0.6; }
 button { cursor: pointer; }
 button:hover { background: var(--page); }
